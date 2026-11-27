@@ -10,6 +10,14 @@ const Balloons = (() => {
   let active = 0;
   let popped = parseInt(localStorage.getItem(STORAGE_KEY), 10) || 0;
 
+  /* Telefon (ekran i vogël) → tullumbace pak më të vogla; desktop → si më parë */
+  const MOBILE_QUERY = '(max-width: 600px)';
+  function randomSize() {
+    return window.matchMedia(MOBILE_QUERY).matches
+      ? 32 + Math.random() * 14 // 32–46px
+      : 46 + Math.random() * 24; // 46–70px
+  }
+
   counterNum.textContent = popped;
 
   function updateCounter() {
@@ -35,7 +43,7 @@ const Balloons = (() => {
     balloon.className = 'balloon';
 
     const color = THEME_COLORS[Math.floor(Math.random() * THEME_COLORS.length)];
-    const size = 46 + Math.random() * 24;
+    const size = randomSize();
     const duration = 11 + Math.random() * 7;
 
     balloon.style.setProperty('--size', size + 'px');
