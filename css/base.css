@@ -1,0 +1,64 @@
+/* ══════════════════════════════════════════════════════
+   base.css — variablat e temës, reset-i dhe sfondi
+   ══════════════════════════════════════════════════════ */
+
+:root{
+  --bg-1:#070b24;
+  --bg-2:#120a32;
+  --bg-3:#241047;
+  --surface:rgba(255,255,255,.07);
+  --stroke:rgba(255,255,255,.14);
+  --text:#f2f5ff;
+  --text-soft:#a3aee0;
+  --c1:#4cc9f0;
+  --c2:#f72585;
+  --c3:#ffd166;
+  --c4:#8bf5a0;
+  --c5:#9b5de5;
+  --shadow:0 18px 50px rgba(0,0,0,.55);
+  --font-display:'Sora', sans-serif;
+  --font-body:'Outfit', sans-serif;
+  --radius:26px;
+}
+
+*{ box-sizing:border-box; margin:0; padding:0; }
+html{ scroll-behavior:smooth; }
+
+body{
+  font-family:var(--font-body);
+  color:var(--text);
+  background:
+    radial-gradient(1000px 600px at 50% -10%, rgba(155,93,229,.35), transparent 65%),
+    radial-gradient(800px 500px at 100% 20%, rgba(76,201,240,.18), transparent 60%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+  background-attachment:fixed;
+  min-height:100vh;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* ---------- AMBIENT ---------- */
+#stars{ position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+.star{
+  position:absolute; border-radius:50%; background:#fff;
+  box-shadow:0 0 6px rgba(255,255,255,.9);
+  opacity:.25;
+  animation:twinkle ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%,100%{ opacity:.12; transform:scale(.8); }
+  50%{ opacity:.9; transform:scale(1.25); }
+}
+
+.aurora{
+  position:fixed; width:60vw; height:60vw; border-radius:50%;
+  filter:blur(90px); pointer-events:none; z-index:0; opacity:.35;
+}
+.aurora.one{ top:-25vw; left:-15vw; background:radial-gradient(circle, rgba(155,93,229,.9), transparent 65%); animation:floatA 18s ease-in-out infinite; }
+.aurora.two{ bottom:-30vw; right:-15vw; background:radial-gradient(circle, rgba(247,37,133,.7), transparent 65%); animation:floatB 22s ease-in-out infinite; }
+@keyframes floatA{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(4vw,3vw) scale(1.08); } }
+@keyframes floatB{ 0%,100%{ transform:translate(0,0) scale(1); } 50%{ transform:translate(-4vw,-2vw) scale(1.1); } }
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; }
+}

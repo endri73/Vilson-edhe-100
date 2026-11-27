@@ -1,0 +1,72 @@
+/* ══════════════════════════════════════════════════════
+   effects.css — tullumbacet, fishekzjarrët, konfeti, tymi
+   ══════════════════════════════════════════════════════ */
+
+#balloonLayer{ position:fixed; inset:0; z-index:35; pointer-events:none; overflow:hidden; }
+
+.balloon{
+  position:absolute;
+  bottom:-160px;
+  left:var(--start-x, 20px);
+  width:var(--size);
+  height:calc(var(--size) * 1.25);
+  border-radius:50% 50% 50% 50% / 58% 58% 42% 42%;
+  pointer-events:auto;
+  cursor:pointer;
+  animation:rise var(--dur) linear forwards;
+  filter:drop-shadow(0 0 16px var(--glow)) drop-shadow(0 8px 10px rgba(0,0,0,.35));
+  opacity:.9;
+}
+.balloon::before{
+  content:''; position:absolute; left:50%; bottom:-6px;
+  transform:translateX(-50%);
+  width:0; height:0;
+  border-left:4px solid transparent;
+  border-right:4px solid transparent;
+  border-top:8px solid currentColor;
+  pointer-events:none;
+}
+.balloon::after{
+  content:''; position:absolute; left:50%; bottom:-42px;
+  width:1px; height:38px;
+  background:rgba(255,255,255,.28);
+  pointer-events:none;
+}
+.balloon.popped{
+  animation:none !important;
+  transition:transform .18s ease, opacity .18s ease;
+  transform:scale(1.45);
+  opacity:0;
+  pointer-events:none;
+}
+@keyframes rise{
+  0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:.9; }
+  50%{ transform:translateY(-60vh) translateX(var(--drift)) rotate(5deg); }
+  100%{ transform:translateY(-125vh) translateX(0) rotate(-4deg); opacity:.65; }
+}
+
+#fwCanvas{ position:fixed; inset:0; width:100vw; height:100vh; pointer-events:none; z-index:560; }
+
+.confetti-piece{ position:fixed; top:-20px; z-index:999; pointer-events:none; border-radius:2px; }
+
+.smoke-particle{
+  position:fixed; pointer-events:none; border-radius:50%;
+  background:rgba(190,200,235,.28); z-index:999;
+  animation:smokeRise 1.2s ease-out forwards;
+}
+@keyframes smokeRise{
+  0%{ transform:translate(0,0) scale(.5); opacity:.6; }
+  100%{ transform:translate(var(--dx), var(--dy)) scale(2.4); opacity:0; }
+}
+
+/* ---------- PJESA E SHPËRTHIMIT TË TULLUMBACES ---------- */
+.balloon-burst{
+  position:fixed; width:10px; height:10px; margin:-5px 0 0 -5px;
+  border-radius:50%; pointer-events:none; z-index:998;
+  border:2px solid rgba(255,255,255,.85);
+  animation:burstRing .5s ease-out forwards;
+}
+@keyframes burstRing{
+  0%{ transform:scale(.4); opacity:.95; }
+  100%{ transform:scale(9); opacity:0; }
+}

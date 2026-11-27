@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gëzuar Ditëlindjen, Vilsion! 🎉</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+
+<!-- Stilet -->
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/sections.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="gate-locked">
+
+<!-- Ambienti -->
+<div id="stars"></div>
+<div class="aurora one"></div>
+<div class="aurora two"></div>
+
+<!-- Perdja e hyrjes: dhurata e madhe -->
+<div class="intro-gate" id="introGate">
+  <p class="intro-hint">Shtyp 5 herë</p>
+  <div class="gift gate-gift" id="gateGift">
+    <div class="gift-body"></div>
+    <div class="gift-lid"><span class="bow">🎀</span></div>
+  </div>
+  <div class="pips big" id="gatePips">
+    <span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span><span class="pip"></span>
+  </div>
+</div>
+
+<!-- Shiritat -->
+<div class="top-left">
+  <div class="counter">🎈 <span class="num" id="counterNum">0</span></div>
+  <button class="icon-btn" id="resetBtn" title="Rivendos tullumbacet dhe qirinjtë">↺</button>
+</div>
+
+<div class="top-right">
+  <button class="icon-btn" id="musicBtn" title="Luaj muzikën">🔇</button>
+</div>
+
+<audio id="bgMusic" loop preload="auto">
+  <source src="https://raw.githubusercontent.com/endri73/Noah-edhe-100/main/Music/HAPPYBirthdaySong.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Shtresat e efekteve -->
+<div id="balloonLayer"></div>
+<canvas id="fwCanvas"></canvas>
+
+<main>
+  <section class="hero">
+    <div class="bunting" id="bunting"></div>
+    <p class="eyebrow">Gëzuar Ditëlindjen</p>
+    <h1 class="name">VILSON</h1>
+    <h2 class="headline">Edhe 100, Vilsion! 🎉</h2>
+    <p class="subline">Sot është dita jote. Shpreh një dëshirë, shpërthe tullumbacet dhe lëri fishekzjarrët të flasin për ty.</p>
+  </section>
+
+  <section class="cake-section">
+    <h2 class="section-title">Shpreh një dëshirë</h2>
+    <p class="section-sub">Shtyp qirinjtë për t'i fikur</p>
+
+    <div class="cake-wrap">
+      <div class="cake">
+        <div class="candles" id="candles">
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+          <div class="candle"><div class="flame"></div></div>
+        </div>
+        <div class="tier tier-top"></div>
+        <div class="tier tier-bottom"></div>
+        <div class="plate"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="countdown-section">
+    <p class="countdown-caption">Ditëlindja e radhës</p>
+    <div class="countdown" id="countdown">
+      <div class="box"><span class="num" id="cd-days">--</span><span class="lbl">Ditë</span></div>
+      <div class="box"><span class="num" id="cd-hours">--</span><span class="lbl">Orë</span></div>
+      <div class="box"><span class="num" id="cd-mins">--</span><span class="lbl">Min</span></div>
+      <div class="box"><span class="num" id="cd-secs">--</span><span class="lbl">Sek</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>Vilsion, <span>gëzuar ditëlindjen</span> — u bëfsh edhe 100! 🎉</footer>
+
+<!-- Skriptet (radha ka rëndësi) -->
+<script src="js/config.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/music.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/countdown.js"></script>
+<script src="js/ambient.js"></script>
+<script src="js/cake.js"></script>
+<script src="js/balloons.js"></script>
+<script src="js/intro.js"></script>
+<script src="js/reset.js"></script>
+</body>
+</html>
